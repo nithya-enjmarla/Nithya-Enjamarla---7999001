@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Community Event Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="loadPreference()">
+
+<header id="mainHeader">
+    <h1>Local Community Event Portal</h1>
+    <p>Connecting People Through Events</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Events</a>
+    <a href="#">Gallery</a>
+    <a href="#">Contact</a>
+</nav>
+
+<div class="hero">
+    Community Events 2026
+</div>
+
+<div id="welcomeBanner">
+    <h2>Welcome</h2>
+    <p>
+        Special Offer:
+        <span class="highlight">Free Registration Today!</span>
+    </p>
+</div>
+
+<div class="container">
+
+    <h2>Upcoming Events</h2>
+
+    <input type="text" id="search" placeholder="Search Events">
+
+    <select id="category">
+        <option>All</option>
+        <option>Music</option>
+        <option>Workshop</option>
+        <option>Sports</option>
+    </select>
+
+    <div id="events"></div>
+
+    <form id="regForm">
+
+        <h2>Event Registration</h2>
+
+        <input type="text" name="name" placeholder="Enter Name" required>
+
+        <input type="email" name="email" placeholder="Enter Email" required>
+
+        <input type="text" id="phone" placeholder="Phone Number"
+               onblur="validatePhone()">
+
+        <input type="date" required>
+
+        <select id="eventType" name="event"
+                onchange="showFee();savePreference();">
+            <option>Music</option>
+            <option>Sports</option>
+            <option>Workshop</option>
+        </select>
+
+        <p id="fee"></p>
+
+        <textarea rows="4" placeholder="Message"></textarea>
+
+        <button type="submit" id="registerBtn">
+            Register
+        </button>
+
+        <p id="outputMsg"></p>
+
+    </form>
+
+    <section>
+        <h2>Feedback</h2>
+
+        <textarea id="feedback" rows="4"
+                  onkeyup="countChars()"></textarea>
+
+        <p id="charCount">Characters : 0</p>
+    </section>
+
+    <section>
+        <h2>Find Nearby Events</h2>
+
+        <button onclick="findLocation()" type="button">
+            Find Location
+        </button>
+
+        <p id="location"></p>
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Local Community Event Portal
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

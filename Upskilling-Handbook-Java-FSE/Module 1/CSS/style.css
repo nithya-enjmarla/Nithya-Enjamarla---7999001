@@ -1,0 +1,243 @@
+/* ===================================
+   Universal Selector
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===================================
+   Google Font
+=================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+/* ===================================
+   Body Styling
+=================================== */
+
+body{
+    font-family:'Poppins',sans-serif;
+
+    background-image:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+
+    background-size:cover;
+    background-repeat:no-repeat;
+
+    background-color:#e6f2ff;
+
+    padding:20px;
+}
+
+/* ===================================
+   Header Styles
+=================================== */
+
+#mainHeader{
+
+    background:linear-gradient(
+    to right,
+    #007BFF,
+    #00C6FF);
+
+    color:white;
+
+    padding:20px;
+
+    text-align:center;
+}
+
+/* ===================================
+   Element Selector
+=================================== */
+
+h2{
+
+    color:#003366;
+
+    font-size:28px;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+}
+
+/* ===================================
+   Class Selector
+=================================== */
+
+.eventCard{
+
+    background:rgba(255,255,255,0.9);
+
+    border:2px solid #007BFF;
+
+    padding:20px;
+
+    margin:20px 0;
+
+    border-radius:10px;
+}
+
+/* ===================================
+   Grouping Selector
+=================================== */
+
+h3,p{
+
+    color:#222;
+
+    line-height:1.8;
+
+    text-align:justify;
+}
+
+/* ===================================
+   Navigation Styling
+=================================== */
+
+nav ul{
+
+    list-style-type:none;
+
+    margin:20px 0;
+}
+
+nav li{
+
+    display:inline-block;
+
+    margin-right:15px;
+
+    padding:10px;
+}
+
+a:link{
+    color:blue;
+}
+
+a:visited{
+    color:purple;
+}
+
+a:hover{
+    color:red;
+}
+
+a:active{
+    color:green;
+}
+
+/* ===================================
+   Table Styling
+=================================== */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    text-align:center;
+
+    margin-top:20px;
+}
+
+th{
+
+    background:#007BFF;
+
+    color:white;
+}
+
+th,td{
+
+    border:1px solid black;
+
+    padding:10px;
+}
+
+tr:nth-child(even){
+
+    background:#d9ecff;
+}
+
+/* ===================================
+   Form Styling
+=================================== */
+
+input{
+
+    padding:10px;
+
+    margin-top:20px;
+
+    outline:3px solid skyblue;
+}
+
+/* ===================================
+   Visibility Examples
+=================================== */
+
+.hiddenBox{
+
+    visibility:hidden;
+}
+
+.noneBox{
+
+    display:none;
+}
+
+/* ===================================
+   Multi Column Layout
+=================================== */
+
+.news{
+
+    column-count:2;
+
+    column-gap:30px;
+
+    column-rule:1px solid gray;
+
+    margin-top:20px;
+
+    background:white;
+
+    padding:15px;
+}
+
+/* ===================================
+   Responsive Design
+=================================== */
+
+@media screen and (max-width:768px){
+
+    nav li{
+
+        display:block;
+    }
+
+    h1{
+
+        font-size:24px;
+    }
+
+    h2{
+
+        font-size:20px;
+    }
+
+    table{
+
+        font-size:12px;
+    }
+
+    body{
+
+        width:95vw;
+    }
+}

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Community Event Portal</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:20px;
+    background:#f4f4f4;
+}
+
+nav{
+    background:#007BFF;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-right:20px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:yellow;
+}
+
+#welcomeBanner{
+    background:lightblue;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.highlight{
+    background:yellow;
+    padding:3px;
+}
+
+h2{
+    color:#007BFF;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+td{
+    border:1px solid black;
+    text-align:center;
+    padding:10px;
+}
+
+.gallery-img{
+    width:200px;
+    height:130px;
+    border:3px solid blue;
+    border-radius:8px;
+    object-fit:cover;
+    cursor:pointer;
+}
+
+.gallery-img:hover{
+    transform:scale(1.05);
+}
+
+form{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    margin-bottom:10px;
+}
+
+button{
+    background:green;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+video{
+    max-width:100%;
+}
+
+footer{
+    text-align:center;
+    margin-top:30px;
+}
+</style>
+
+<script>
+
+function registerEvent(){
+    document.getElementById("outputMsg").value =
+    "Registration Successful!";
+}
+
+function validatePhone(){
+    let phone=document.getElementById("phone").value;
+
+    if(phone.length!=10){
+        alert("Please enter a valid 10-digit phone number");
+    }
+}
+
+function showFee(){
+    let event=document.getElementById("eventType").value;
+    let fee="";
+
+    if(event=="Music"){
+        fee="₹100";
+    }
+    else if(event=="Sports"){
+        fee="₹200";
+    }
+    else if(event=="Workshop"){
+        fee="₹150";
+    }
+
+    document.getElementById("fee").innerHTML =
+    "Event Fee : " + fee;
+}
+
+function enlargeImage(img){
+    if(img.style.width=="350px"){
+        img.style.width="200px";
+        img.style.height="130px";
+    }else{
+        img.style.width="350px";
+        img.style.height="250px";
+    }
+}
+
+function countChars(){
+    let text=document.getElementById("feedback").value;
+
+    document.getElementById("charCount").innerHTML =
+    "Characters : " + text.length;
+}
+
+function videoReady(){
+    document.getElementById("videoMsg").innerHTML =
+    "Video Ready to Play";
+}
+
+window.onbeforeunload=function(){
+    return "You have unsaved changes.";
+}
+
+function savePreference(){
+    let selected=document.getElementById("eventType").value;
+    localStorage.setItem("preferredEvent", selected);
+}
+
+function loadPreference(){
+    let saved=localStorage.getItem("preferredEvent");
+
+    if(saved){
+        document.getElementById("eventType").value=saved;
+        showFee();
+    }
+}
+
+function clearStorage(){
+    localStorage.clear();
+    sessionStorage.clear();
+    alert("Preferences Cleared");
+}
+
+function findLocation(){
+
+    if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(
+
+        function(position){
+
+            document.getElementById("location").innerHTML =
+            "Latitude : " + position.coords.latitude +
+            "<br>Longitude : " + position.coords.longitude;
+
+        },
+
+        function(error){
+            alert("Location Permission Denied");
+        },
+
+        {
+            enableHighAccuracy:true,
+            timeout:5000
+        });
+
+    }
+}
+</script>
+
+</head>
+
+<body onload="loadPreference()">
+
+<!-- Navigation -->
+<nav>
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#contact">Contact</a>
+<a href="https://www.w3schools.com/html/" target="_blank">Help</a>
+</nav>
+
+<!-- Welcome Banner -->
+<div id="welcomeBanner">
+
+<h1>Welcome to Local Community Event Portal</h1>
+
+<p>
+Special Offer :
+<span style="color:red;font-weight:bold;">
+Free Registration Today!
+</span>
+</p>
+
+<p class="highlight">
+Join exciting community events and activities.
+</p>
+
+</div>
+
+<!-- Event Gallery -->
+<section id="events">
+
+<h2>Community Event Gallery</h2>
+
+<table>
+
+<tr>
+
+<td>
+<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=400&q=80"
+alt="Music Event"
+title="Music Event"
+class="gallery-img"
+ondblclick="enlargeImage(this)">
+<br>
+Music Event
+</td>
+
+<td>
+<img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=400&q=80"
+alt="Sports Event"
+title="Sports Event"
+class="gallery-img"
+ondblclick="enlargeImage(this)">
+<br>
+Sports Event
+</td>
+
+<td>
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80"
+alt="Workshop"
+title="Workshop"
+class="gallery-img"
+ondblclick="enlargeImage(this)">
+<br>
+Workshop
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=400&q=80"
+alt="Seminar"
+title="Seminar"
+class="gallery-img">
+<br>
+Seminar
+</td>
+
+<td>
+<img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=400&q=80"
+alt="Festival"
+title="Festival"
+class="gallery-img">
+<br>
+Festival
+</td>
+
+<td>
+<img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=400&q=80"
+alt="Community Meeting"
+title="Community Meeting"
+class="gallery-img">
+<br>
+Community Meeting
+</td>
+
+</tr>
+
+</table>
+
+</section>
+
+<!-- Registration Form -->
+<section>
+
+<h2>Event Registration</h2>
+
+<form>
+
+<label>Name</label>
+<input type="text" placeholder="Enter Name" required autofocus>
+
+<label>Email</label>
+<input type="email" placeholder="Enter Email" required>
+
+<label>Phone</label>
+<input type="text" id="phone" onblur="validatePhone()">
+
+<label>Date</label>
+<input type="date" required>
+
+<label>Event Type</label>
+
+<select id="eventType" onchange="showFee();savePreference();">
+<option>Music</option>
+<option>Sports</option>
+<option>Workshop</option>
+</select>
+
+<p id="fee"></p>
+
+<label>Message</label>
+<textarea rows="4"></textarea>
+
+<button type="button" onclick="registerEvent()">
+Register
+</button>
+
+<br><br>
+
+<output id="outputMsg"></output>
+
+</form>
+
+</section>
+
+<!-- Feedback -->
+<section>
+
+<h2>Feedback</h2>
+
+<textarea id="feedback" rows="4" onkeyup="countChars()"></textarea>
+
+<p id="charCount">
+Characters : 0
+</p>
+
+</section>
+
+<!-- Video Section -->
+<section>
+
+<h2>Event Promo Video</h2>
+
+<video controls width="500" oncanplay="videoReady()">
+
+<source src="https://www.w3schools.com/html/mov_bbb.mp4"
+type="video/mp4">
+
+Your browser does not support HTML5 video.
+
+</video>
+
+<p id="videoMsg"></p>
+
+</section>
+
+<!-- User Preferences -->
+<section>
+
+<h2>User Preferences</h2>
+
+<button onclick="clearStorage()">
+Clear Preferences
+</button>
+
+</section>
+
+<!-- Geolocation -->
+<section>
+
+<h2>Find Nearby Events</h2>
+
+<button onclick="findLocation()">
+Find Nearby Events
+</button>
+
+<p id="location"></p>
+
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+
+<hr>
+
+<p>
+© 2026 Local Community Event Portal
+</p>
+
+</footer>
+
+</body>
+</html>
